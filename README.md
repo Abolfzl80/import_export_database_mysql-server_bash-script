@@ -9,7 +9,10 @@ and its fun i think
 thanks!!
 
 ## Start 
+
     first start mysql server
+
 bash:
-cd import_export_database_mysql-server_bash-script
-./import_export_db_mysql.sh
+
+    cd import_export_database_mysql-server_bash-script
+    ./import_export_db_mysql.sh
