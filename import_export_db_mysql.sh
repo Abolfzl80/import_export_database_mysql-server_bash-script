@@ -1,11 +1,20 @@
 #!/bin/bash
 
-echo "-------------------hi $(echo $USER)-----------------------"
-echo " Import/Export Database From mysql-server "
-echo " github: Abolfzl80 "
-echo " (if you want come to star it! Thanks:) "
-echo "----------------------------------------"
-echo 
+
+green='\e[32m'
+blue='\e[34m'
+red='\e[31m'
+clear='\e[0m'
+
+ColorGreen(){
+	echo -ne $green$1$clear
+}
+ColorBlue(){
+	echo -ne $blue$1$clear
+}
+ColorRed(){
+	echo -ne $red$1$clear
+}
 
 exporttt(){
 	read -p "user: " u
@@ -27,9 +36,8 @@ exporttt(){
 		fs=$dbn".sql"
 	fi
 	echo $(mysqldump -u $u -p $dbn >> $di/$fs)
-	echo "Success export"
-	echo "buy"
-	exit 0
+	echo $(ColorGreen "Success export")
+	echo $(ColorGreen "buy")
 }
 
 importtt(){
@@ -49,23 +57,41 @@ importtt(){
 		exit 1
 	fi
 	echo $(mysql -u $u -p $dbn < $fd)
-	echo "Success import"
-	echo "buy"
-	exit 0
+	echo $(ColorGreen "Success import")
+	echo $(ColorGreen "buy")
 }
 
 errorrr(){
-	echo " just press, import (i) or export (e)"
-	exit 1
+	echo $(ColorRed " just press, import (i), export (e), exit (ex)")
 }
 
-read -p " you want import or export? (i/e) " ie
-echo
+exittt(){
+	echo
+	echo $(ColorGreen "BYE:)")
+	exit 0 
+}
 
-if [ "$ie" == "i" ]; then
-	importtt
-elif [ "$ie" == "e" ]; then
-	exporttt
-else
-	errorrr
-fi
+menu(){
+	echo "-------------------hi $(echo $USER)-----------------------"
+	echo $(ColorBlue " Import/Export Database From mysql-server ")
+	echo $(ColorBlue " if you like it, star it! Thanks:) ")
+	echo $(ColorBlue " github: Abolfzl80 ")
+	echo "----------------------------------------"
+	echo 
+
+	echo -ne $(ColorBlue " you want import or export? 
+	i : import,
+	e : export,
+	ex : exit,
+	")
+
+	read ie
+	case $ie in
+		i) importtt ; menu ;;
+		e) exporttt ; menu ;;
+		ex) exittt ;;
+		*) errorrr ; menu ;;
+	esac
+}
+
+menu
